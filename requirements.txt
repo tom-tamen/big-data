@@ -1,0 +1,10 @@
+prefect
+minio
+pandas
+pyarrow
+faker
+streamlit
+plotly
+python-dotenv
+pyspark==3.5.0
+py4j
