@@ -55,6 +55,37 @@ Affiche les KPIs business, segmentation RFM, analyse de cohortes, etc.
 └── docker-compose.yml        # Infrastructure
 ```
 
+## 🧾 Génération des données
+
+Le dépôt contient des scripts utilitaires pour générer des jeux de données de tests utilisés par les pipelines (Bronze → Silver → Gold). Les scripts enregistrent des CSV dans `data/sources/`.
+
+- **`script/generate_data.py`** : génère un fichier `clients.csv` (ex. 1500 clients).
+- **`script/generate_data_achats.py`** : génère un fichier `achats.csv` (ex. 1500 achats).
+- **`script/generate_large_dataset.py`** : générateur interactif pour jeux de données plus grands (présets `small`, `medium`, `large`, `xlarge`).
+
+Exemples d'utilisation (depuis la racine du projet) :
+
+```bash
+python -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+
+# Générer un jeu de données client simple
+python script/generate_data.py
+
+# Générer un petit fichier d'achats
+python script/generate_data_achats.py
+
+# Générer un dataset de benchmark (choisir le preset lorsqu'on vous le demande)
+python script/generate_large_dataset.py
+```
+
+Les fichiers générés sont enregistrés dans `data/sources/` et peuvent ensuite être poussés vers MinIO ou directement consommés par les pipelines. Si vous utilisez les orchestrations/containers (docker compose), vérifiez que le dossier `data` est monté/accessible depuis les services qui en ont besoin.
+
+Remarques:
+- Les scripts utilisent `faker` pour les données synthétiques et sont deterministes (graines fixes) pour reproductibilité.
+- `generate_large_dataset.py` affiche des presets et des informations d'estimation avant génération.
+
 ## 🗄️ Buckets MinIO
 
 | Pandas | PySpark |
